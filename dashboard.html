@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VidShortForge — Creator Dashboard</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d2e;
+    --surface2: #232640;
+    --border: #2e3155;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --text: #e2e4f0;
+    --text2: #8b8fa8;
+    --green: #06d6a0;
+    --red: #ef476f;
+    --yellow: #ffd166;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+
+  /* ── Header ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header h1 { font-size: 18px; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; }
+  header h1 span { color: var(--text2); font-weight: 400; }
+  #clock { font-size: 13px; color: var(--text2); font-variant-numeric: tabular-nums; }
+
+  /* ── Layout ── */
+  .main { display: grid; grid-template-columns: 280px 1fr; gap: 0; min-height: calc(100vh - 57px); }
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px 16px; }
+  .content { padding: 24px 28px; }
+
+  /* ── Sidebar nav ── */
+  .nav-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text2); margin: 20px 0 8px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 8px; cursor: pointer;
+    font-size: 14px; color: var(--text2); transition: all .15s;
+    margin-bottom: 2px;
+  }
+  .nav-item:hover, .nav-item.active { background: var(--surface2); color: var(--text); }
+  .nav-item.active { color: var(--accent); }
+  .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+  .badge {
+    margin-left: auto; background: var(--accent); color: #fff;
+    font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 10px;
+  }
+
+  /* ── Stat cards ── */
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .stat-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+  .stat-value { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat-sub { font-size: 12px; color: var(--text2); margin-top: 4px; }
+  .stat-up { color: var(--green); }
+  .stat-down { color: var(--red); }
+
+  /* ── Generation timer card ── */
+  .timer-card {
+    background: linear-gradient(135deg, #1a1d2e 0%, #232640 100%);
+    border: 1px solid var(--accent);
+    border-radius: 12px; padding: 20px 24px; margin-bottom: 28px;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .timer-card.idle { border-color: var(--border); opacity: .7; }
+  .timer-pulse {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--green); flex-shrink: 0;
+    animation: pulse 1.5s infinite;
+  }
+  .timer-pulse.idle { background: var(--text2); animation: none; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .4; transform: scale(.8); }
+  }
+  .timer-info { flex: 1; }
+  .timer-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .timer-status { font-size: 12px; color: var(--text2); }
+  .timer-elapsed {
+    font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums;
+    color: var(--accent2); letter-spacing: 1px;
+  }
+  .timer-steps { display: flex; gap: 6px; margin-top: 12px; }
+  .step-dot {
+    height: 4px; flex: 1; border-radius: 2px;
+    background: var(--border); transition: background .3s;
+  }
+  .step-dot.done { background: var(--green); }
+  .step-dot.active { background: var(--accent); animation: shimmer 1s infinite; }
+  @keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+  /* ── Section title ── */
+  .section-title {
+    font-size: 14px; font-weight: 700; color: var(--text);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-title span { color: var(--text2); font-weight: 400; font-size: 12px; }
+
+  /* ── Video table ── */
+  .video-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .video-table thead th {
+    text-align: left; padding: 10px 14px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--text2);
+    border-bottom: 1px solid var(--border);
+  }
+  .video-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .1s; cursor: pointer;
+  }
+  .video-table tbody tr:hover { background: var(--surface2); }
+  .video-table td { padding: 12px 14px; vertical-align: middle; }
+  .video-thumb {
+    width: 36px; height: 64px; border-radius: 6px;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .video-title-cell { display: flex; align-items: center; gap: 12px; }
+  .video-title { font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .video-meta { font-size: 11px; color: var(--text2); }
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 20px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .tag-cyber { background: #1a2e4a; color: #4db8ff; }
+  .tag-affiliate { background: #2e1a4a; color: #c084fc; }
+  .tag-list { background: #1a3a2e; color: #4ade80; }
+  .tag-problem { background: #3a2e1a; color: #fbbf24; }
+  .status-dot {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 600;
+  }
+  .status-dot::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  }
+  .status-done::before { background: var(--green); }
+  .status-running::before { background: var(--accent); animation: pulse 1s infinite; }
+  .status-failed::before { background: var(--red); }
+  .status-queued::before { background: var(--yellow); }
+  .action-btn {
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text2); padding: 5px 10px; border-radius: 6px;
+    font-size: 11px; cursor: pointer; transition: all .15s;
+  }
+  .action-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Right panel ── */
+  .two-col { display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+
+  /* ── Provider status ── */
+  .provider-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .provider-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .provider-row:last-child { border-bottom: none; }
+  .provider-name { font-weight: 600; }
+  .provider-detail { font-size: 11px; color: var(--text2); }
+  .pill {
+    padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 700;
+  }
+  .pill-free { background: #1a3a2e; color: var(--green); }
+  .pill-paid { background: #1a2e4a; color: #4db8ff; }
+  .pill-slow { background: #3a2e1a; color: var(--yellow); }
+
+  /* ── Timeline ── */
+  .timeline { list-style: none; }
+  .tl-item {
+    display: flex; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid var(--border); font-size: 12px;
+  }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+  .tl-body { flex: 1; }
+  .tl-title { font-weight: 600; margin-bottom: 2px; }
+  .tl-time { color: var(--text2); font-size: 11px; }
+
+  /* ── Chart placeholder ── */
+  .chart-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; }
+  .chart-label { width: 80px; color: var(--text2); text-align: right; flex-shrink: 0; }
+  .chart-track { flex: 1; height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+  .chart-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+  .chart-count { width: 30px; color: var(--text2); text-align: right; flex-shrink: 0; }
+
+  /* ── Empty state ── */
+  .empty { text-align: center; padding: 40px 20px; color: var(--text2); }
+  .empty .icon { font-size: 40px; margin-bottom: 12px; }
+  .empty p { font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>VidShortForge <span>/ Creator Dashboard</span></h1>
+  <div id="clock">--:--:--</div>
+</header>
+
+<div class="main">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="nav-label">Overview</div>
+    <div class="nav-item active" onclick="showTab('dashboard')">
+      <span class="icon">📊</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="showTab('library')">
+      <span class="icon">🎬</span> Video Library
+      <span class="badge" id="lib-badge">0</span>
+    </div>
+    <div class="nav-item" onclick="showTab('queue')">
+      <span class="icon">⏳</span> Generation Queue
+    </div>
+
+    <div class="nav-label">Analytics</div>
+    <div class="nav-item" onclick="showTab('performance')">
+      <span class="icon">📈</span> Performance
+    </div>
+    <div class="nav-item" onclick="showTab('templates')">
+      <span class="icon">📋</span> Templates Used
+    </div>
+
+    <div class="nav-label">System</div>
+    <div class="nav-item" onclick="showTab('providers')">
+      <span class="icon">⚙️</span> AI Providers
+    </div>
+
+    <div style="margin-top: auto; padding-top: 32px;">
+      <div class="provider-card" style="margin:0;">
+        <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:10px;">CURRENT JOB</div>
+        <div id="sidebar-job-title" style="font-size:13px;font-weight:600;margin-bottom:6px;">Idle</div>
+        <div id="sidebar-job-step" style="font-size:11px;color:var(--text2);">No active generation</div>
+        <div style="margin-top:12px;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden;">
+          <div id="sidebar-progress-bar" style="height:100%;width:0%;background:var(--accent);border-radius:2px;transition:width .3s;"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <div class="content">
+
+    <!-- ── DASHBOARD TAB ── -->
+    <div id="tab-dashboard">
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Videos Generated</div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-sub">All time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Runtime</div>
+          <div class="stat-value" id="stat-runtime">0s</div>
+          <div class="stat-sub">Across all videos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg Gen Time</div>
+          <div class="stat-value" id="stat-avgtime">—</div>
+          <div class="stat-sub">Per video</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Jobs</div>
+          <div class="stat-value" id="stat-active" style="color:var(--accent2);">0</div>
+          <div class="stat-sub">Running now</div>
+        </div>
+      </div>
+
+      <!-- Generation timer -->
+      <div id="timer-card" class="timer-card idle">
+        <div id="timer-pulse" class="timer-pulse idle"></div>
+        <div class="timer-info">
+          <div class="timer-title" id="timer-job-name">No active generation</div>
+          <div class="timer-status" id="timer-step-label">Start a video to see live progress</div>
+          <div class="timer-steps">
+            <div class="step-dot" id="step0" title="Script"></div>
+            <div class="step-dot" id="step1" title="Images"></div>
+            <div class="step-dot" id="step2" title="Voiceover"></div>
+            <div class="step-dot" id="step3" title="Assemble"></div>
+            <div class="step-dot" id="step4" title="Subtitles"></div>
+          </div>
+          <div style="font-size:10px;color:var(--text2);margin-top:6px;">
+            Script &nbsp;·&nbsp; Images &nbsp;·&nbsp; Voice &nbsp;·&nbsp; Assemble &nbsp;·&nbsp; Subtitles
+          </div>
+        </div>
+        <div class="timer-elapsed" id="timer-elapsed">—</div>
+      </div>
+
+      <!-- Two column layout -->
+      <div class="two-col">
+
+        <!-- Recent videos -->
+        <div>
+          <div class="section-title">Recent Videos <span>Last 5 generated</span></div>
+          <div id="recent-videos-list">
+            <div class="empty">
+              <div class="icon">🎬</div>
+              <p>No videos yet — generate your first one!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div>
+          <!-- Templates breakdown -->
+          <div class="section-title">Templates Used</div>
+          <div class="provider-card">
+            <div id="template-chart">
+              <div class="empty" style="padding:16px 0;">
+                <p>No data yet</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity timeline -->
+          <div class="section-title" style="margin-top:16px;">Activity Log</div>
+          <div class="provider-card">
+            <ul class="timeline" id="activity-log">
+              <li class="tl-item">
+                <div class="tl-icon">📋</div>
+                <div class="tl-body">
+                  <div class="tl-title">Dashboard opened</div>
+                  <div class="tl-time" id="open-time">—</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tab-dashboard -->
+
+    <!-- ── LIBRARY TAB ── -->
+    <div id="tab-library" style="display:none;">
+      <div class="section-title">Video Library <span id="lib-count">0 videos</span></div>
+      <table class="video-table">
+        <thead>
+          <tr>
+            <th style="width:44px;"></th>
+            <th>Title</th>
+            <th>Template</th>
+            <th>Duration</th>
+            <th>Size</th>
+            <th>Generated</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="library-tbody">
+          <tr>
+            <td colspan="8">
+              <div class="empty"><div class="icon">🎬</div><p>No videos yet</p></div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── PROVIDERS TAB ── -->
+    <div id="tab-providers" style="display:none;">
+      <div class="section-title">AI Providers</div>
+      <div class="provider-card">
+        <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:12px;">SCRIPT GENERATION (LLM)</div>
+        <div class="provider-row">
+          <div><div class="provider-name">Groq</div><div class="provider-detail">llama-3.3-70b-versatile</div></div>
+          <span class="pill pill-free">Free tier</span>
+        </div>
+        <div class="provider-row">
+          <div><div class="provider-name">OpenAI</div><div class="provider-detail">GPT-4o / GPT-4o-mini</div></div>
+          <span class="pill pill-paid">Paid</span>
+        </div>
+        <div class="provider-row">
+          <div><div class="provider-name">Anthropic Claude</div><div class="provider-detail">claude-sonnet-4-6 — Best JSON quality</div></div>
+          <span class="pill pill-paid">Paid</span>
+        </div>
+      </div>
+
+      <div class="provider-card">
+        <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:12px;">IMAGE GENERATION</div>
+        <div class="provider-row">
+          <div><div class="provider-name">Pollinations.ai</div><div class="provider-detail">Flux model — 1 concurrent/IP</div></div>
+          <span class="pill pill-slow">Free / Slow</span>
+        </div>
+        <div class="provider-row">
+          <div><div class="provider-name">fal.ai Flux Schnell</div><div class="provider-detail">~$0.003/image — Fast, high quality</div></div>
+          <span class="pill pill-paid">$0.003/img</span>
+        </div>
+        <div class="provider-row">
+          <div><div class="provider-name">DALL-E 3</div><div class="provider-detail">OpenAI — Best quality, higher cost</div></div>
+          <span class="pill pill-paid">~$0.04/img</span>
+        </div>
+        <div class="provider-row">
+          <div><div class="provider-name">Cloudflare AI</div><div class="provider-detail">Flux Schnell — 10K neurons/day free</div></div>
+          <span class="pill pill-free">Free tier</span>
+        </div>
+      </div>
+
+      <div class="provider-card">
+        <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:12px;">VOICE / TTS</div>
+        <div class="provider-row">
+          <div><div class="provider-name">Edge-TTS</div><div class="provider-detail">ms-MY-OsmanNeural, ms-MY-YasminNeural</div></div>
+          <span class="pill pill-free">Free</span>
+        </div>
+        <div class="provider-row">
+          <div><div class="provider-name">OpenAI TTS</div><div class="provider-detail">alloy, nova, onyx voices</div></div>
+          <span class="pill pill-paid">$0.015/1K chars</span>
+        </div>
+        <div class="provider-row">
+          <div><div class="provider-name">ElevenLabs</div><div class="provider-detail">Most natural, many voices</div></div>
+          <span class="pill pill-paid">Paid</span>
+        </div>
+      </div>
+
+      <div class="provider-card" style="border-color:var(--accent4);">
+        <div style="font-size:12px;font-weight:700;color:var(--accent4);margin-bottom:8px;">💡 COST OPTIMIZATION TIP</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6;">
+          For volume content creation: use <strong style="color:var(--text);">Groq (free)</strong> for scripts,
+          <strong style="color:var(--text);">fal.ai Flux Schnell ($0.003)</strong> for images, and
+          <strong style="color:var(--text);">Edge-TTS (free)</strong> for voice.<br><br>
+          Total cost per video: <strong style="color:var(--green);">~RM0.014</strong> (6 images × $0.003 ≈ $0.018 = ~RM0.08).<br>
+          If using Pollinations (free), cost = <strong style="color:var(--green);">RM0.00</strong> but expect 5–15 min/video.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── QUEUE TAB ── -->
+    <div id="tab-queue" style="display:none;">
+      <div class="section-title">Generation Queue</div>
+      <div class="provider-card">
+        <div id="queue-list">
+          <div class="empty"><div class="icon">⏳</div><p>Queue is empty — start a generation from the app</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TEMPLATES TAB ── -->
+    <div id="tab-templates" style="display:none;">
+      <div class="section-title">Templates Used</div>
+      <div id="templates-detail">
+        <div class="empty"><div class="icon">📋</div><p>No data yet — generate videos to see breakdown</p></div>
+      </div>
+    </div>
+
+    <!-- ── PERFORMANCE TAB ── -->
+    <div id="tab-performance" style="display:none;">
+      <div class="section-title">Performance Metrics</div>
+      <div class="stats-row" style="grid-template-columns:repeat(3,1fr);">
+        <div class="stat-card">
+          <div class="stat-label">Fastest Gen</div>
+          <div class="stat-value" id="perf-fastest">—</div>
+          <div class="stat-sub">Time to complete</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Slowest Gen</div>
+          <div class="stat-value" id="perf-slowest">—</div>
+          <div class="stat-sub">Time to complete</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Success Rate</div>
+          <div class="stat-value" id="perf-success" style="color:var(--green);">—</div>
+          <div class="stat-sub">Completed vs failed</div>
+        </div>
+      </div>
+      <div class="provider-card">
+        <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:16px;">GENERATION TIME BREAKDOWN</div>
+        <div class="chart-bar-row">
+          <div class="chart-label">Script</div>
+          <div class="chart-track"><div class="chart-fill" style="width:15%;background:var(--accent);"></div></div>
+          <div class="chart-count">~5s</div>
+        </div>
+        <div class="chart-bar-row">
+          <div class="chart-label">Images</div>
+          <div class="chart-track"><div class="chart-fill" style="width:80%;background:var(--accent2);"></div></div>
+          <div class="chart-count">~8m</div>
+        </div>
+        <div class="chart-bar-row">
+          <div class="chart-label">Voice</div>
+          <div class="chart-track"><div class="chart-fill" style="width:10%;background:var(--accent4);"></div></div>
+          <div class="chart-count">~3s</div>
+        </div>
+        <div class="chart-bar-row">
+          <div class="chart-label">FFmpeg</div>
+          <div class="chart-track"><div class="chart-fill" style="width:8%;background:var(--green);"></div></div>
+          <div class="chart-count">~2s</div>
+        </div>
+        <div style="font-size:11px;color:var(--text2);margin-top:12px;">
+          ⚠️ Images dominate total time when using Pollinations (free tier rate limit).
+          Switch to fal.ai to reduce image step from ~8min to ~30s.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+// ── State ─────────────────────────────────────────────────────────────────────
+const state = {
+  videos: JSON.parse(localStorage.getItem('vsf_videos') || '[]'),
+  activeJob: null,        // { title, step, startMs, stepStartMs }
+  logs: []
+};
+
+// ── Clock ─────────────────────────────────────────────────────────────────────
+function updateClock() {
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString();
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ── Tabs ──────────────────────────────────────────────────────────────────────
+const tabs = ['dashboard','library','queue','providers','templates','performance'];
+function showTab(name) {
+  tabs.forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === name ? '' : 'none';
+  });
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('onclick')?.includes(name));
+  });
+}
+
+// ── Persist ───────────────────────────────────────────────────────────────────
+function save() {
+  localStorage.setItem('vsf_videos', JSON.stringify(state.videos));
+}
+
+// ── Timer / live job tracking ─────────────────────────────────────────────────
+const STEP_LABELS = ['Generating script…','Generating images…','Generating voiceover…','Assembling video…','Writing subtitles…'];
+const STEP_NAMES  = ['Script','Images','Voiceover','Assemble','Subtitles'];
+
+function fmtTime(ms) {
+  const s = Math.floor(ms / 1000);
+  const m = Math.floor(s / 60);
+  return m > 0 ? `${m}m ${s % 60}s` : `${s}s`;
+}
+
+function updateTimer() {
+  const job = state.activeJob;
+  const card = document.getElementById('timer-card');
+  const pulse = document.getElementById('timer-pulse');
+  const el = document.getElementById('timer-elapsed');
+
+  if (!job) {
+    card.className = 'timer-card idle';
+    pulse.className = 'timer-pulse idle';
+    el.textContent = '—';
+    document.getElementById('timer-job-name').textContent = 'No active generation';
+    document.getElementById('timer-step-label').textContent = 'Start a video to see live progress';
+    for (let i = 0; i < 5; i++) document.getElementById('step' + i).className = 'step-dot';
+    document.getElementById('stat-active').textContent = '0';
+    document.getElementById('sidebar-job-title').textContent = 'Idle';
+    document.getElementById('sidebar-job-step').textContent = 'No active generation';
+    document.getElementById('sidebar-progress-bar').style.width = '0%';
+    return;
+  }
+
+  const elapsed = Date.now() - job.startMs;
+  card.className = 'timer-card';
+  pulse.className = 'timer-pulse';
+  el.textContent = fmtTime(elapsed);
+  document.getElementById('timer-job-name').textContent = job.title || 'Generating video…';
+  document.getElementById('timer-step-label').textContent =
+    `Step ${job.step + 1}/5 — ${STEP_LABELS[job.step]} (${fmtTime(Date.now() - job.stepStartMs)} on this step)`;
+  document.getElementById('stat-active').textContent = '1';
+  document.getElementById('sidebar-job-title').textContent = job.title || 'Generating…';
+  document.getElementById('sidebar-job-step').textContent = `${job.step + 1}/5: ${STEP_NAMES[job.step]}`;
+  document.getElementById('sidebar-progress-bar').style.width = ((job.step / 5) * 100) + '%';
+
+  for (let i = 0; i < 5; i++) {
+    const dot = document.getElementById('step' + i);
+    if (i < job.step)      dot.className = 'step-dot done';
+    else if (i === job.step) dot.className = 'step-dot active';
+    else                    dot.className = 'step-dot';
+  }
+}
+setInterval(updateTimer, 500);
+
+// ── Video library rendering ───────────────────────────────────────────────────
+const TEMPLATE_EMOJI = {
+  'it-cybersec-edu': '🔐', 'shopee-affiliate': '🛍️',
+  'problem-solution': '🎯', 'top-n-list': '📋', default: '🎬'
+};
+const TEMPLATE_TAG = {
+  'it-cybersec-edu': '<span class="tag tag-cyber">Cybersec</span>',
+  'shopee-affiliate': '<span class="tag tag-affiliate">Affiliate</span>',
+  'problem-solution': '<span class="tag tag-problem">Problem→Solution</span>',
+  'top-n-list': '<span class="tag tag-list">Top-N List</span>',
+};
+
+function renderLibrary() {
+  const tbody = document.getElementById('library-tbody');
+  const badge = document.getElementById('lib-badge');
+  const count = document.getElementById('lib-count');
+  const recentDiv = document.getElementById('recent-videos-list');
+
+  const n = state.videos.length;
+  badge.textContent = n;
+  count.textContent = n + ' video' + (n !== 1 ? 's' : '');
+  document.getElementById('stat-total').textContent = n;
+
+  if (n === 0) {
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty"><div class="icon">🎬</div><p>No videos yet</p></div></td></tr>';
+    recentDiv.innerHTML = '<div class="empty"><div class="icon">🎬</div><p>No videos yet — generate your first one!</p></div>';
+    document.getElementById('stat-runtime').textContent = '0s';
+    document.getElementById('stat-avgtime').textContent = '—';
+    return;
+  }
+
+  // Stats
+  const totalDur = state.videos.reduce((a, v) => a + (v.durationSec || 0), 0);
+  const totalGenTime = state.videos.filter(v => v.genTimeSec).reduce((a, v) => a + v.genTimeSec, 0);
+  document.getElementById('stat-runtime').textContent = fmtTime(totalDur * 1000);
+  document.getElementById('stat-avgtime').textContent =
+    totalGenTime ? fmtTime((totalGenTime / state.videos.filter(v=>v.genTimeSec).length) * 1000) : '—';
+
+  // Performance
+  const done = state.videos.filter(v => v.status === 'done' && v.genTimeSec);
+  if (done.length) {
+    document.getElementById('perf-fastest').textContent = fmtTime(Math.min(...done.map(v=>v.genTimeSec))*1000);
+    document.getElementById('perf-slowest').textContent = fmtTime(Math.max(...done.map(v=>v.genTimeSec))*1000);
+  }
+  const successRate = Math.round(done.length / n * 100);
+  document.getElementById('perf-success').textContent = successRate + '%';
+
+  // Library table
+  const sorted = [...state.videos].sort((a, b) => b.createdAt - a.createdAt);
+  tbody.innerHTML = sorted.map(v => `
+    <tr>
+      <td><div class="video-thumb">${TEMPLATE_EMOJI[v.template] || '🎬'}</div></td>
+      <td>
+        <div class="video-title-cell">
+          <div>
+            <div class="video-title">${v.title}</div>
+            <div class="video-meta">${v.language || 'ms-MY'} · ${v.scenes || '?'} scenes</div>
+          </div>
+        </div>
+      </td>
+      <td>${TEMPLATE_TAG[v.template] || v.template}</td>
+      <td>${v.durationSec ? v.durationSec.toFixed(1) + 's' : '—'}</td>
+      <td>${v.sizeMb ? v.sizeMb + ' MB' : '—'}</td>
+      <td style="color:var(--text2);font-size:11px;">${new Date(v.createdAt).toLocaleString()}</td>
+      <td><span class="status-dot status-${v.status}">${
+        v.status === 'done' ? 'Done' :
+        v.status === 'running' ? 'Running' :
+        v.status === 'failed' ? 'Failed' : 'Queued'
+      }</span></td>
+      <td>
+        <button class="action-btn" onclick="openFile('${v.path}')">▶ Open</button>
+      </td>
+    </tr>
+  `).join('');
+
+  // Recent (last 5)
+  const recent = sorted.slice(0, 5);
+  recentDiv.innerHTML = recent.map(v => `
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
+      <div class="video-thumb" style="width:30px;height:54px;">${TEMPLATE_EMOJI[v.template] || '🎬'}</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">${v.title}</div>
+        <div style="font-size:11px;color:var(--text2);">${new Date(v.createdAt).toLocaleString()} · ${v.durationSec ? v.durationSec.toFixed(1)+'s' : '?'}</div>
+      </div>
+      <span class="status-dot status-${v.status}">${v.status === 'done' ? 'Done' : v.status}</span>
+    </div>
+  `).join('');
+
+  // Template chart
+  const tplCount = {};
+  state.videos.forEach(v => { tplCount[v.template] = (tplCount[v.template] || 0) + 1; });
+  const maxTpl = Math.max(...Object.values(tplCount));
+  document.getElementById('template-chart').innerHTML = Object.entries(tplCount).map(([k, c]) => `
+    <div class="chart-bar-row">
+      <div class="chart-label" style="font-size:10px;">${k.replace('it-cybersec-edu','CyberSec').replace('problem-solution','Prob→Sol').replace('shopee-affiliate','Shopee').replace('top-n-list','Top-N')}</div>
+      <div class="chart-track"><div class="chart-fill" style="width:${Math.round(c/maxTpl*100)}%;background:var(--accent);"></div></div>
+      <div class="chart-count">${c}</div>
+    </div>
+  `).join('');
+}
+
+// ── Add video record (call this after each generation) ────────────────────────
+function addVideo(data) {
+  state.videos.push({
+    id: Date.now(),
+    title: data.title || 'Untitled',
+    template: data.template || 'unknown',
+    language: data.language || 'ms-MY',
+    scenes: data.scenes || null,
+    durationSec: data.durationSec || null,
+    sizeMb: data.sizeMb || null,
+    genTimeSec: data.genTimeSec || null,
+    path: data.path || '',
+    status: data.status || 'done',
+    createdAt: Date.now()
+  });
+  save();
+  addLog('✅', `Video ready: ${data.title}`, 'now');
+  renderLibrary();
+}
+
+// ── Start / complete job (wired to actual run-once output via log file) ────────
+function startJob(title) {
+  state.activeJob = { title, step: 0, startMs: Date.now(), stepStartMs: Date.now() };
+  addLog('▶', `Started: ${title}`, 'now');
+  updateTimer();
+}
+function setStep(stepIndex) {
+  if (!state.activeJob) return;
+  state.activeJob.step = stepIndex;
+  state.activeJob.stepStartMs = Date.now();
+}
+function completeJob(videoData) {
+  const genTimeSec = state.activeJob ? (Date.now() - state.activeJob.startMs) / 1000 : null;
+  state.activeJob = null;
+  addVideo({ ...videoData, genTimeSec, status: 'done' });
+  updateTimer();
+}
+function failJob(reason) {
+  state.activeJob = null;
+  addLog('❌', `Failed: ${reason}`, 'now');
+  updateTimer();
+}
+
+// ── Activity log ──────────────────────────────────────────────────────────────
+function addLog(icon, title, time) {
+  state.logs.unshift({ icon, title, time });
+  if (state.logs.length > 20) state.logs.pop();
+  const ul = document.getElementById('activity-log');
+  ul.innerHTML = state.logs.slice(0, 8).map(l => `
+    <li class="tl-item">
+      <div class="tl-icon">${l.icon}</div>
+      <div class="tl-body">
+        <div class="tl-title">${l.title}</div>
+        <div class="tl-time">${l.time}</div>
+      </div>
+    </li>
+  `).join('') + `<li class="tl-item">
+    <div class="tl-icon">📋</div>
+    <div class="tl-body"><div class="tl-title">Dashboard opened</div>
+    <div class="tl-time" id="open-time">${new Date().toLocaleTimeString()}</div></div>
+  </li>`;
+}
+
+function openFile(path) {
+  alert('File path:\n' + path + '\n\nOpen this in File Explorer to play the video.');
+}
+
+// ── Dev: expose control API for wiring to log-watcher ────────────────────────
+window.VSF = { startJob, setStep, completeJob, failJob, addVideo, state };
+
+// ── Demo: Load current job from log file polling ──────────────────────────────
+// Polls %APPDATA%\vidshortforge\run-log.json every 2s if it exists
+// The run-once.cjs writes status updates there (see integration below)
+let pollInterval = null;
+function startPolling() {
+  if (pollInterval) return;
+  pollInterval = setInterval(async () => {
+    try {
+      const r = await fetch('vsf-status.json?t=' + Date.now());
+      if (!r.ok) return;
+      const data = await r.json();
+      if (data.step !== undefined && state.activeJob) {
+        setStep(data.step);
+      }
+      if (data.done && state.activeJob) {
+        completeJob(data);
+        clearInterval(pollInterval);
+        pollInterval = null;
+      }
+      if (data.failed && state.activeJob) {
+        failJob(data.reason || 'Unknown error');
+        clearInterval(pollInterval);
+        pollInterval = null;
+      }
+    } catch { /* file not present */ }
+  }, 2000);
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+document.getElementById('open-time').textContent = new Date().toLocaleTimeString();
+renderLibrary();
+
+// Pre-load the cybersecurity video that's currently being generated
+// (it will be updated to 'done' once complete)
+if (state.videos.length === 0) {
+  addVideo({
+    title: 'Tingkatkan Kerjaya Cybersecurity',
+    template: 'problem-solution',
+    language: 'ms-MY',
+    scenes: 6,
+    durationSec: null,
+    sizeMb: null,
+    genTimeSec: null,
+    path: 'C:\\Users\\%USERNAME%\\Videos\\VidShortForge\\',
+    status: 'running'
+  });
+  startJob('Tingkatkan Kerjaya Cybersecurity');
+  startPolling();
+}
+</script>
+</body>
+</html>

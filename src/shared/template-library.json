@@ -1,0 +1,212 @@
+[
+  {
+    "libraryId": "lib_shopee_unboxing",
+    "name": "Shopee Unboxing Reveal",
+    "description": "Dramatic unboxing-style reveal — package arrival, first impressions, verdict. Great for impulse-buy products.",
+    "category": "affiliate",
+    "emoji": "📦",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 50,
+    "fields": [
+      { "key": "productName", "label": "Product Name", "type": "text", "placeholder": "e.g. Baseus Magnetic Car Mount", "required": true },
+      { "key": "price", "label": "Price", "type": "text", "placeholder": "e.g. RM 39.90", "required": true },
+      { "key": "firstImpression", "label": "First Impression (one sentence)", "type": "text", "placeholder": "e.g. The packaging feels premium for the price.", "required": true },
+      { "key": "bestThing", "label": "Best Thing About It", "type": "text", "placeholder": "e.g. Snaps on magnetically in under a second", "required": true },
+      { "key": "worstThing", "label": "One Complaint", "type": "text", "placeholder": "e.g. No USB-C included", "required": true },
+      { "key": "verdict", "label": "Buy It?", "type": "select", "required": true, "options": [{"value": "yes", "label": "Yes — worth it"}, {"value": "maybe", "label": "Maybe — depends on your needs"}, {"value": "wait", "label": "Wait for a sale"}] },
+      { "key": "affiliateLink", "label": "Shopee Affiliate Link", "type": "url", "placeholder": "https://shp.ee/...", "required": true }
+    ],
+    "scriptPromptTemplate": "You are a YouTube Shorts scriptwriter writing an unboxing reveal video.\n\nProduct: {{productName}}\nPrice: {{price}}\nFirst impression: {{firstImpression}}\nBest feature: {{bestThing}}\nOne complaint: {{worstThing}}\nVerdict: {{verdict}}\nAffiliate link: {{affiliateLink}}\n\nWrite a 45–50 second unboxing reveal script (5–6 scenes). Start with the package arriving. Build excitement. Be honest about the complaint — it adds credibility. End with verdict and affiliate CTA.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":50,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"20-40 word narration\",\"imagePrompt\":\"detailed image description, vertical 9:16 mobile composition, unboxing visual style\",\"overlayText\":\"short overlay text\"}]}"
+  },
+  {
+    "libraryId": "lib_shopee_deals",
+    "name": "Shopee Deals Roundup",
+    "description": "Weekly or seasonal Shopee picks — 3 products, fast-paced, great for growing an affiliate audience.",
+    "category": "affiliate",
+    "emoji": "🔥",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 55,
+    "fields": [
+      { "key": "theme", "label": "Roundup Theme", "type": "text", "placeholder": "e.g. 5 Shopee tech finds under RM 50", "required": true },
+      { "key": "product1", "label": "Pick #1 — Name + Price + One-liner", "type": "text", "placeholder": "Xiaomi Clip Fan RM28 — silent, USB-C, clips anywhere", "required": true },
+      { "key": "product2", "label": "Pick #2 — Name + Price + One-liner", "type": "text", "placeholder": "Anker cable RM15 — braided, 3-year warranty", "required": true },
+      { "key": "product3", "label": "Pick #3 — Name + Price + One-liner", "type": "text", "placeholder": "GaN charger RM45 — 65W, folds flat", "required": true },
+      { "key": "ctaLine", "label": "CTA Line", "type": "text", "placeholder": "Links in bio — all under RM 50", "required": true }
+    ],
+    "scriptPromptTemplate": "You are a YouTube Shorts scriptwriter creating a fast-paced Shopee deals roundup.\n\nTheme: {{theme}}\nPick 1: {{product1}}\nPick 2: {{product2}}\nPick 3: {{product3}}\nCTA: {{ctaLine}}\n\nWrite a 50–55 second roundup script (6 scenes). Fast energy. Each product gets ~10 seconds. End with CTA. Use countdown or enthusiasm to keep viewers watching.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":55,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"15-30 word narration\",\"imagePrompt\":\"image description, vertical 9:16 mobile composition, vibrant product showcase\",\"overlayText\":\"short overlay\"}]}"
+  },
+  {
+    "libraryId": "lib_network_tip",
+    "name": "Network Tip of the Day",
+    "description": "Quick actionable networking tip — VLAN, subnetting, routing, firewall rules. Perfect for building IT authority.",
+    "category": "education",
+    "emoji": "🌐",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 45,
+    "fields": [
+      { "key": "tip", "label": "The Tip / Concept", "type": "text", "placeholder": "e.g. Always use /30 subnets for point-to-point links", "required": true },
+      { "key": "why", "label": "Why It Matters", "type": "text", "placeholder": "e.g. Wastes fewer IPs and simplifies routing table", "required": true },
+      { "key": "mistake", "label": "Common Mistake People Make", "type": "text", "placeholder": "e.g. Using /24 for P2P links and wasting 252 host IPs", "required": true },
+      { "key": "example", "label": "Real Example", "type": "textarea", "placeholder": "e.g. On a Cisco router: interface Gi0/0, ip address 10.1.1.1 255.255.255.252" },
+      { "key": "cta", "label": "CTA", "type": "text", "placeholder": "Follow for daily networking tips", "required": true }
+    ],
+    "scriptPromptTemplate": "You are an IT educator creating a punchy networking YouTube Short.\n\nTip: {{tip}}\nWhy it matters: {{why}}\nCommon mistake: {{mistake}}\nExample: {{example}}\nCTA: {{cta}}\n\nWrite a 40–45 second networking tip script (5 scenes). Open with the mistake (hooks engineers). Reveal the correct approach. Show the example. End with CTA.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":45,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"20-35 word narration\",\"imagePrompt\":\"image description, vertical 9:16, dark technical aesthetic, network diagrams or terminal screens, neon/blue tones\",\"overlayText\":\"short overlay text or empty\"}]}"
+  },
+  {
+    "libraryId": "lib_security_alert",
+    "name": "Cybersecurity Alert",
+    "description": "Breaking security news or CVE explainer — what happened, how it works, how to protect yourself.",
+    "category": "education",
+    "emoji": "🚨",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 55,
+    "fields": [
+      { "key": "alertTitle", "label": "Alert / Vulnerability Name", "type": "text", "placeholder": "e.g. Critical CVE in Ivanti VPN — patch now", "required": true },
+      { "key": "whatHappened", "label": "What Happened", "type": "textarea", "placeholder": "e.g. A zero-day was found in Ivanti Connect Secure allowing unauthenticated RCE...", "required": true },
+      { "key": "whoAffected", "label": "Who Is Affected", "type": "text", "placeholder": "e.g. Orgs running Ivanti Connect Secure < 22.7R2.5", "required": true },
+      { "key": "howToFix", "label": "How to Protect / Fix", "type": "textarea", "placeholder": "e.g. Apply patch 22.7R2.5+, check for IOCs in /var/log/...", "required": true },
+      { "key": "severity", "label": "Severity", "type": "select", "required": true, "options": [{"value": "critical", "label": "Critical"}, {"value": "high", "label": "High"}, {"value": "medium", "label": "Medium"}] }
+    ],
+    "scriptPromptTemplate": "You are a cybersecurity expert creating an urgent security alert YouTube Short.\n\nAlert: {{alertTitle}}\nSeverity: {{severity}}\nWhat happened: {{whatHappened}}\nWho is affected: {{whoAffected}}\nHow to fix: {{howToFix}}\n\nWrite a 50–55 second security alert script (6 scenes). Open with urgency. Explain the vulnerability simply. Tell people exactly what to do. Keep it actionable, not alarmist.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":55,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"20-40 word narration\",\"imagePrompt\":\"image description, vertical 9:16, dark cybersecurity aesthetic, red warning tones, lock/shield/hacker motifs\",\"overlayText\":\"short overlay or empty\"}]}"
+  },
+  {
+    "libraryId": "lib_cert_study",
+    "name": "Certification Study Tip",
+    "description": "One high-value exam tip for CompTIA, CISSP, CEH, CCNA, or any IT cert. Builds study community.",
+    "category": "education",
+    "emoji": "📚",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 50,
+    "fields": [
+      { "key": "certification", "label": "Certification", "type": "text", "placeholder": "e.g. CompTIA Security+, CCNA, CISSP", "required": true },
+      { "key": "domain", "label": "Exam Domain / Topic", "type": "text", "placeholder": "e.g. Domain 2: Identity & Access Management", "required": true },
+      { "key": "tip", "label": "The Study Tip", "type": "textarea", "placeholder": "e.g. For IAM questions, always ask: Authentication = who you are, Authorization = what you can do. Never mix them up.", "required": true },
+      { "key": "mnemonicOrTrick", "label": "Mnemonic / Memory Trick (optional)", "type": "text", "placeholder": "e.g. AAA = Authentication, Authorization, Accounting — like a restaurant bill" },
+      { "key": "examGotcha", "label": "Common Exam Trap to Avoid", "type": "text", "placeholder": "e.g. Exam often uses 'identification' to trick you — it's NOT authentication until you verify" },
+      { "key": "cta", "label": "CTA", "type": "text", "placeholder": "Follow for daily cert tips — pass on your first try", "required": true }
+    ],
+    "scriptPromptTemplate": "You are a certification exam coach creating a YouTube Short study tip.\n\nCert: {{certification}}\nDomain/Topic: {{domain}}\nTip: {{tip}}\nMnemonic: {{mnemonicOrTrick}}\nExam trap to avoid: {{examGotcha}}\nCTA: {{cta}}\n\nWrite a 45–50 second cert study tip script (5–6 scenes). Make it memorable. Use the mnemonic visually. End with exam trap warning and CTA.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":50,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"20-35 word narration\",\"imagePrompt\":\"image description, vertical 9:16, study aesthetic, book/certificate/whiteboard visuals, clean minimal style\",\"overlayText\":\"key term or mnemonic to display\"}]}"
+  },
+  {
+    "libraryId": "lib_tool_demo",
+    "name": "IT Tool Quick Demo",
+    "description": "30-second command or tool demo — show what it does, one killer use case, where to get it.",
+    "category": "education",
+    "emoji": "🛠️",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 45,
+    "fields": [
+      { "key": "toolName", "label": "Tool / Command Name", "type": "text", "placeholder": "e.g. Nmap, Wireshark, netstat, traceroute", "required": true },
+      { "key": "oneLiner", "label": "One-Line Description", "type": "text", "placeholder": "e.g. Nmap — the network scanner every sysadmin needs", "required": true },
+      { "key": "killer_use_case", "label": "Killer Use Case", "type": "textarea", "placeholder": "e.g. nmap -sV -p 22,80,443 192.168.1.0/24 — scan your network for open services in 30 seconds", "required": true },
+      { "key": "whereToGet", "label": "Where to Get It", "type": "text", "placeholder": "e.g. nmap.org — free, open source, all platforms" },
+      { "key": "cta", "label": "CTA", "type": "text", "placeholder": "Save this — you will use it on Monday", "required": true }
+    ],
+    "scriptPromptTemplate": "You are an IT educator creating a tool demo YouTube Short.\n\nTool: {{toolName}}\nDescription: {{oneLiner}}\nKiller use case: {{killer_use_case}}\nWhere to get it: {{whereToGet}}\nCTA: {{cta}}\n\nWrite a 40–45 second tool demo script (5 scenes). Show the problem it solves before showing the tool. Make it feel like a pro tip from a colleague.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":45,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"15-35 word narration\",\"imagePrompt\":\"image description, vertical 9:16, dark terminal/hacker aesthetic, command line visuals, green-on-black or blue tones\",\"overlayText\":\"command or key term\"}]}"
+  },
+  {
+    "libraryId": "lib_career_it",
+    "name": "IT Career Growth Tip",
+    "description": "Advice for moving from technician to engineer to consultant — the career journey your audience is on.",
+    "category": "education",
+    "emoji": "🚀",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 55,
+    "fields": [
+      { "key": "careerTip", "label": "The Career Tip", "type": "textarea", "placeholder": "e.g. Stop fixing tickets and start documenting your solutions — that's what moves you from L1 to L2", "required": true },
+      { "key": "mistake", "label": "Mistake Most People Make", "type": "text", "placeholder": "e.g. Staying comfortable in the helpdesk for 3 years without building a homelab or cert", "required": true },
+      { "key": "actionStep", "label": "Specific Action Step", "type": "text", "placeholder": "e.g. This week: set up a free GNS3 lab and simulate your office network", "required": true },
+      { "key": "personalExperience", "label": "Your Personal Experience (optional)", "type": "textarea", "placeholder": "e.g. I was an L1 tech for 2 years before I passed CCNA and jumped to a network engineer role..." },
+      { "key": "cta", "label": "CTA", "type": "text", "placeholder": "Follow — I share what got me from technician to consultant", "required": true }
+    ],
+    "scriptPromptTemplate": "You are an IT career coach creating a YouTube Short career growth tip.\n\nTip: {{careerTip}}\nMistake: {{mistake}}\nAction step: {{actionStep}}\nPersonal story: {{personalExperience}}\nCTA: {{cta}}\n\nWrite a 50–55 second career tip script (6 scenes). Start with the mistake (resonates with the audience). Deliver the tip. Make the action step concrete. If there's a personal story, use it — it adds credibility.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":55,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"20-40 word narration\",\"imagePrompt\":\"image description, vertical 9:16, professional tech aesthetic, office/server room/coding visuals, aspirational tone\",\"overlayText\":\"key phrase or stat\"}]}"
+  },
+  {
+    "libraryId": "lib_tech_comparison",
+    "name": "Tech Concept Comparison",
+    "description": "A vs B explainer — VPN vs Zero Trust, SIEM vs SOAR, firewall vs WAF. Great for building expertise credibility.",
+    "category": "education",
+    "emoji": "⚖️",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 55,
+    "fields": [
+      { "key": "conceptA", "label": "Concept A", "type": "text", "placeholder": "e.g. VPN", "required": true },
+      { "key": "conceptB", "label": "Concept B", "type": "text", "placeholder": "e.g. Zero Trust", "required": true },
+      { "key": "differenceKey", "label": "The Key Difference", "type": "textarea", "placeholder": "e.g. VPN trusts users once they're inside the network. Zero Trust assumes every user is a threat — inside or out.", "required": true },
+      { "key": "useA", "label": "When to Use A", "type": "text", "placeholder": "e.g. VPN: remote access for a small team, simple setup", "required": true },
+      { "key": "useB", "label": "When to Use B", "type": "text", "placeholder": "e.g. Zero Trust: enterprise with sensitive data, post-breach hardening", "required": true },
+      { "key": "verdict", "label": "Verdict / Bottom Line", "type": "text", "placeholder": "e.g. In 2026: Zero Trust is the standard, VPN is legacy", "required": true }
+    ],
+    "scriptPromptTemplate": "You are a cybersecurity educator creating a concept comparison YouTube Short.\n\nA: {{conceptA}} vs B: {{conceptB}}\nKey difference: {{differenceKey}}\nWhen to use A: {{useA}}\nWhen to use B: {{useB}}\nVerdict: {{verdict}}\n\nWrite a 50–55 second comparison script (6 scenes). Use an analogy to make the difference stick. Be opinionated in the verdict — wishy-washy doesn't get views.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":55,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"20-40 word narration\",\"imagePrompt\":\"image description, vertical 9:16, split-screen comparison aesthetic, clean modern tech visuals\",\"overlayText\":\"A vs B label or key term\"}]}"
+  },
+  {
+    "libraryId": "lib_homelab",
+    "name": "Home Lab Setup Tip",
+    "description": "Practical home lab tip — hardware, virtualization, networking, monitoring. For the IT pro building skills at home.",
+    "category": "education",
+    "emoji": "🖥️",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 50,
+    "fields": [
+      { "key": "labTip", "label": "The Home Lab Tip", "type": "textarea", "placeholder": "e.g. Run Proxmox on a used SFF PC for under RM 300 — you can host 10+ VMs on it", "required": true },
+      { "key": "hardware", "label": "Hardware / Software Used", "type": "text", "placeholder": "e.g. Lenovo ThinkCentre M920q, Proxmox VE 8.x" },
+      { "key": "benefit", "label": "Benefit for Your Career", "type": "text", "placeholder": "e.g. Practice for CCNA, simulate enterprise setups, break things safely", "required": true },
+      { "key": "budgetNote", "label": "Budget Notes (optional)", "type": "text", "placeholder": "e.g. Total cost: RM 280 from Mudah.my" },
+      { "key": "cta", "label": "CTA", "type": "text", "placeholder": "Follow — I document my entire lab build", "required": true }
+    ],
+    "scriptPromptTemplate": "You are an IT home lab enthusiast creating a YouTube Short setup tip.\n\nTip: {{labTip}}\nHardware/Software: {{hardware}}\nCareer benefit: {{benefit}}\nBudget: {{budgetNote}}\nCTA: {{cta}}\n\nWrite a 45–50 second home lab tip script (5–6 scenes). Show the problem it solves for a career. Make budget feel accessible. End with career payoff and CTA.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":50,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"20-35 word narration\",\"imagePrompt\":\"image description, vertical 9:16, home lab aesthetic, server rack / mini PCs / cables, cozy tech workspace\",\"overlayText\":\"key stat or term\"}]}"
+  },
+  {
+    "libraryId": "lib_product_vs",
+    "name": "Product Comparison (Affiliate)",
+    "description": "Compare two products head-to-head with an honest recommendation — great for high-ticket affiliate conversions.",
+    "category": "affiliate",
+    "emoji": "🥊",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 55,
+    "fields": [
+      { "key": "productA", "label": "Product A (Name + Price)", "type": "text", "placeholder": "e.g. Xiaomi Smart Band 9 — RM 149", "required": true },
+      { "key": "productB", "label": "Product B (Name + Price)", "type": "text", "placeholder": "e.g. Samsung Galaxy Fit 3 — RM 229", "required": true },
+      { "key": "keyDiff", "label": "The Key Difference", "type": "text", "placeholder": "e.g. Xiaomi: better battery (14d). Samsung: better app ecosystem + health sensors.", "required": true },
+      { "key": "winner", "label": "My Pick + Why", "type": "textarea", "placeholder": "e.g. For most people: Xiaomi — 60% cheaper, 90% of the features. Samsung only if you're on Galaxy ecosystem.", "required": true },
+      { "key": "affiliateLinkA", "label": "Shopee Link A", "type": "url", "placeholder": "https://shp.ee/..." },
+      { "key": "affiliateLinkB", "label": "Shopee Link B", "type": "url", "placeholder": "https://shp.ee/..." }
+    ],
+    "scriptPromptTemplate": "You are a tech reviewer creating a product comparison YouTube Short with affiliate links.\n\nProduct A: {{productA}}\nProduct B: {{productB}}\nKey difference: {{keyDiff}}\nMy pick: {{winner}}\nLink A: {{affiliateLinkA}}\nLink B: {{affiliateLinkB}}\n\nWrite a 50–55 second comparison script (6 scenes). Start with the dilemma. Be specific about differences. Give a clear recommendation — don't hedge. End with links in bio CTA.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":55,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"20-40 word narration\",\"imagePrompt\":\"image description, vertical 9:16, side-by-side product comparison aesthetic, clean white or dark studio background\",\"overlayText\":\"product name or verdict label\"}]}"
+  },
+  {
+    "libraryId": "lib_consultant_mindset",
+    "name": "Consultant Mindset Shift",
+    "description": "Help your IT audience think like a consultant, not just an executor. Grows your personal brand as an authority.",
+    "category": "education",
+    "emoji": "🧠",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 55,
+    "fields": [
+      { "key": "technicianThinking", "label": "How a Technician Thinks", "type": "text", "placeholder": "e.g. 'The firewall is blocking port 443, I need to open it'", "required": true },
+      { "key": "consultantThinking", "label": "How a Consultant Thinks", "type": "text", "placeholder": "e.g. 'Why is port 443 being blocked? Is it a policy, misconfiguration, or a security control?'", "required": true },
+      { "key": "realScenario", "label": "Real Scenario It Applies To", "type": "textarea", "placeholder": "e.g. A client's web app was slow. Technician said 'upgrade the server'. Consultant asked about query times and found a missing index.", "required": true },
+      { "key": "mindsetShift", "label": "The Mindset Shift in One Line", "type": "text", "placeholder": "e.g. Stop answering the question asked. Start solving the problem meant.", "required": true },
+      { "key": "cta", "label": "CTA", "type": "text", "placeholder": "Follow — I share how I think as an IT consultant", "required": true }
+    ],
+    "scriptPromptTemplate": "You are an IT consultant creating a mindset YouTube Short for IT professionals.\n\nTechnician thinking: {{technicianThinking}}\nConsultant thinking: {{consultantThinking}}\nReal scenario: {{realScenario}}\nMindset shift: {{mindsetShift}}\nCTA: {{cta}}\n\nWrite a 50–55 second mindset shift script (6 scenes). Show the contrast clearly. Use the real scenario as the proof point. End with the one-liner and CTA.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":55,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"20-40 word narration\",\"imagePrompt\":\"image description, vertical 9:16, professional consultant aesthetic, whiteboard/meeting room/laptop visuals, confident and polished\",\"overlayText\":\"contrasting label or key phrase\"}]}"
+  },
+  {
+    "libraryId": "lib_budget_tech",
+    "name": "Budget Tech Find (Under RM X)",
+    "description": "Highlight one surprisingly good budget tech item from Shopee. Works for accessories, peripherals, and gadgets.",
+    "category": "affiliate",
+    "emoji": "💰",
+    "aspectRatio": "9:16",
+    "targetDurationSec": 45,
+    "fields": [
+      { "key": "budgetLimit", "label": "Budget Limit", "type": "text", "placeholder": "e.g. Under RM 30, Under RM 100", "required": true },
+      { "key": "productName", "label": "Product Name", "type": "text", "placeholder": "e.g. Ugreen 3-in-1 USB Hub", "required": true },
+      { "key": "price", "label": "Actual Price", "type": "text", "placeholder": "e.g. RM 22.90", "required": true },
+      { "key": "surprise", "label": "The Surprising Thing About It", "type": "text", "placeholder": "e.g. Build quality feels RM 80 — not RM 22", "required": true },
+      { "key": "whoItsFor", "label": "Who Should Buy It", "type": "text", "placeholder": "e.g. Anyone using a laptop with only 2 USB-A ports", "required": true },
+      { "key": "affiliateLink", "label": "Shopee Link", "type": "url", "placeholder": "https://shp.ee/...", "required": true }
+    ],
+    "scriptPromptTemplate": "You are a budget tech reviewer writing a Shopee find YouTube Short.\n\nBudget: {{budgetLimit}}\nProduct: {{productName}}\nPrice: {{price}}\nSurprise factor: {{surprise}}\nWho should buy: {{whoItsFor}}\nLink: {{affiliateLink}}\n\nWrite a 40–45 second budget find script (5 scenes). Lead with the price reveal as the hook. Make the surprise feel genuine. End with clear 'link in bio' CTA.\n\nReturn ONLY valid JSON:\n{\"title\":\"...\",\"totalEstimatedDuration\":45,\"scenes\":[{\"id\":\"scene_1\",\"order\":1,\"narration\":\"15-35 word narration\",\"imagePrompt\":\"image description, vertical 9:16, clean product photography aesthetic, white or gradient background, value-signal visuals\",\"overlayText\":\"price or key value claim\"}]}"
+  }
+]
